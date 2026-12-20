@@ -3,6 +3,7 @@
 #
 # Minimalista: ícono de carpeta (Nerd Font, mismo estilo que el nombre), la carpeta actual y ›.
 #    dotfiles ›
+# Dos espacios tras el ícono: kitty lo dibuja en 2 celdas (usa el primer espacio) y el segundo lo separa.
 # El › se pone rojo si el último comando falló; es el único color.
 
 "$schema" = "https://starship.rs/config-schema.json"
@@ -11,7 +12,7 @@ add_newline = false
 format = "$directory$character"
 
 [directory]
-format = "[ $path]($style)[$read_only]($read_only_style) "
+format = "[  $path]($style)[$read_only]($read_only_style) "
 style = "bold"
 truncation_length = 1      # solo la carpeta actual
 truncate_to_repo = false
