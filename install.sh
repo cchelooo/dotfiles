@@ -35,6 +35,22 @@ link common/zed "$HOME/.config/zed"
 # kitty (terminal; macOS y Linux)
 link common/kitty "$HOME/.config/kitty"
 
+# zsh + Starship (prompt)
+link common/zsh/.zshrc "$HOME/.zshrc"
+link common/starship/starship.toml "$HOME/.config/starship.toml"
+
+# Plugins de zsh que no vienen en Homebrew: se clonan en ~/.local/share/zsh/plugins
+clone_plugin() {  # clone_plugin <usuario/repo>
+  local dir="$HOME/.local/share/zsh/plugins/${1#*/}"
+  if [ -d "$dir/.git" ]; then
+    echo "ok      $dir"
+  else
+    git clone --depth 1 --quiet "https://github.com/$1.git" "$dir"
+    echo "clone   $dir"
+  fi
+}
+clone_plugin jirutka/zsh-shift-select
+
 # ── macos/: solo macOS ────────────────────────────────────────────
 if [ "$(uname -s)" = "Darwin" ]; then
   # Rift (gestor de ventanas en mosaico)
