@@ -18,7 +18,8 @@ animation_easing = "ease_out_cubic"
 #   and you must toggle activation via a keybind (toggle_space_activated).
 # - If false, spaces are managed by default and you can disable specific ones.
 # Default is true; uncomment to change.
-#default_disable = false
+# [cchelo] Activo desde el arranque, sin tener que presionar Option + Z
+default_disable = false
 
 # Mouse/Focus behavior
 # - focus_follows_mouse: moving the mouse into a window focuses it
@@ -457,7 +458,11 @@ workspace_names = ["1", "2", "3", "4", "5"]
 #       ]
 #
 # By default there are no app rules; add or uncomment rules below as needed.
-app_rules = []
+# [cchelo] Apps que flotan (no entran al mosaico)
+app_rules = [
+  { app_id = "com.apple.finder", floating = true },
+  { app_id = "com.hnc.Discord", floating = true },
+]
 
 # Modifier combinations that can be reused in key bindings
 # Define common modifier combinations to avoid repetition.
@@ -558,12 +563,12 @@ comb1 = "Alt + Shift"
 "Alt + 4" = { switch_to_workspace = 3 }
 "Alt + 5" = { switch_to_workspace = 4 }
 
-# [cchelo] Option + Shift + 1..5: mover la ventana activa al espacio 1..5
-"comb1 + 1" = { move_window_to_workspace = 0 }
-"comb1 + 2" = { move_window_to_workspace = 1 }
-"comb1 + 3" = { move_window_to_workspace = 2 }
-"comb1 + 4" = { move_window_to_workspace = 3 }
-"comb1 + 5" = { move_window_to_workspace = 4 }
+# [cchelo] Option + Shift + 1..5: mover la ventana activa al espacio 1..5 y seguirla (follow)
+"comb1 + 1" = { move_window_to_workspace = { workspace = 0, follow = true } }
+"comb1 + 2" = { move_window_to_workspace = { workspace = 1, follow = true } }
+"comb1 + 3" = { move_window_to_workspace = { workspace = 2, follow = true } }
+"comb1 + 4" = { move_window_to_workspace = { workspace = 3, follow = true } }
+"comb1 + 5" = { move_window_to_workspace = { workspace = 4, follow = true } }
 
 "Alt + Tab" = "switch_to_last_workspace"
 
