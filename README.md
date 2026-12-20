@@ -29,6 +29,6 @@ brew install --cask kitty zed
 | `common/zed/`       | `~/.config/zed`     | Todos   | Editor Zed (rust-analyzer de rustup vía `path_lookup`)  |
 | `common/kitty/`     | `~/.config/kitty`   | Todos   | Terminal kitty (OpenMono Nerd, tema Material, sin barra)|
 | `common/zsh/.zshrc`        | `~/.zshrc`               | macOS/Linux | zsh: historial, autocompletado, plugins, zoxide, fzf    |
-| `common/starship/`         | `~/.config/starship.toml`| Todos   | Prompt Starship estilo "aditya" (Akasaka Everforest)   |
+| `common/starship/`         | `~/.config/starship.toml`| Todos   | Prompt Starship minimalista: ícono de carpeta, nombre y › |
 | `macos/rift/`       | `~/.config/rift`    | macOS   | Rift, gestor de ventanas en mosaico (atajos con Option) |
 | `macos/defaults.sh` | se ejecuta          | macOS   | Ajustes `defaults write` (bordes de ventanas)           |

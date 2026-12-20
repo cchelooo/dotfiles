@@ -1,42 +1,22 @@
 # Prompt de Starship: https://starship.rs/config/
-# Basado en el tema "aditya" de Oh My Zsh que usa el rice Akasaka Everforest (Haruno19/dotfiles).
 # Este archivo vive en ~/Developer/dotfiles/common/starship y ~/.config/starship.toml es un symlink hacia aquí.
 #
-# Se ve así:      carpeta   git:(rama) 
-#   - las tres flechas son rojo/verde/amarillo si el último comando salió bien, y todas rojas si falló
-#   - el ícono  amarillo aparece cuando hay cambios sin commit
+# Minimalista: ícono de carpeta (Nerd Font, mismo estilo que el nombre), la carpeta actual y ›.
+#    dotfiles ›
+# El › se pone rojo si el último comando falló; es el único color.
 
 "$schema" = "https://starship.rs/config-schema.json"
 
 add_newline = false
-format = "$character$directory$git_branch${custom.git_dirty}$rust"
+format = "$directory$character"
+
+[directory]
+format = "[ $path]($style)[$read_only]($read_only_style) "
+style = "bold"
+truncation_length = 1      # solo la carpeta actual
+truncate_to_repo = false
+read_only = ""
 
 [character]
-success_symbol = "[](red)[](green)[](yellow) "
-error_symbol   = "[](red) "
-
-# Solo el nombre de la carpeta actual (como %c en zsh)
-[directory]
-format = "[  $path]($style)[$read_only]($read_only_style) "
-style = "yellow"
-truncation_length = 1
-truncate_to_repo = false
-read_only = " 󰌾"
-
-#   git:(rama)
-[git_branch]
-format = "[  git:\\(]($style)[$branch](red)[\\)]($style) "
-style = "blue"
-
-#  si hay cambios sin commit (archivos modificados, nuevos, en stage, etc.)
-[custom.git_dirty]
-when = "test -n \"$(git status --porcelain 2>/dev/null | head -n1)\""
-require_repo = true
-shell = ["sh"]
-format = "[](yellow) "
-
-# Extra (no está en aditya): versión de Rust, solo dentro de proyectos de Rust
-[rust]
-format = "[$symbol$version]($style) "
-symbol = "🦀 "
-style = "red"
+success_symbol = "[›](bold)"
+error_symbol   = "[›](bold red)"
