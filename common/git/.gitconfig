@@ -1,0 +1,21 @@
+# ~/.gitconfig: vive en ~/Developer/dotfiles/common/git y ~/.gitconfig es un symlink hacia aquí.
+
+[user]
+	name = Marcelo Santana
+	# Email privado de GitHub (no expone tu correo real en los commits)
+	email = 132941573+cchelooo@users.noreply.github.com
+
+[init]
+	defaultBranch = main
+[pull]
+	rebase = false
+[core]
+	editor = zed --wait
+
+# GitHub CLI maneja las credenciales (gh auth login); renueva el token solo
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential

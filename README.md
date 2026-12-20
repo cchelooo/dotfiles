@@ -2,33 +2,41 @@
 
 Configuración personal para macOS, Linux y Windows — empezando desde cero.
 
-## Instalación
+## Instalación en un Mac nuevo
 
-```bash
-git clone https://github.com/cchelooo/dotfiles.git ~/Developer/dotfiles
-~/Developer/dotfiles/install.sh
-```
+1. Instalar [Homebrew](https://brew.sh).
+2. Clonar y correr el instalador:
 
-`install.sh` crea symlinks desde el sistema hacia este repo, así que cualquier cambio
-(por ejemplo, desde los ajustes de Zed) queda directamente aquí, listo para hacer commit.
-Si algo ya existía en el destino, se respalda como `*.backup-<fecha>`.
+   ```bash
+   git clone https://github.com/cchelooo/dotfiles.git ~/Developer/dotfiles
+   ~/Developer/dotfiles/install.sh
+   ```
 
-## Requisitos (macOS)
+3. Iniciar sesión en GitHub: `gh auth login`.
+4. Activar Rift: `rift service install && rift service start`, dar el permiso que pide macOS
+   (Privacidad y seguridad) y luego `rift service restart`.
 
-```bash
-brew install starship zsh-autosuggestions zsh-syntax-highlighting zoxide fzf
-brew install --cask kitty zed
-```
+`install.sh` se puede correr las veces que quieras. Hace esto:
 
-`zsh-shift-select` no está en Homebrew: `install.sh` lo clona en `~/.local/share/zsh/plugins`.
+- **macOS:** instala todo lo del [`macos/Brewfile`](macos/Brewfile) con `brew bundle`.
+- **Rust:** instala rustup (stable + rust-analyzer + rust-src) si no está.
+- **Configuraciones:** crea symlinks desde el sistema hacia este repo, así que cualquier cambio
+  (por ejemplo, desde los ajustes de Zed) queda directamente aquí, listo para hacer commit.
+  Si algo ya existía en el destino, se respalda como `*.backup-<fecha>`.
+- **Plugins de zsh** que no están en Homebrew (`zsh-shift-select`): los clona en `~/.local/share/zsh/plugins`.
+- **Fuentes:** copia `common/fonts/` a `~/Library/Fonts` (macOS) o `~/.local/share/fonts` (Linux).
+- **macOS:** aplica [`macos/defaults.sh`](macos/defaults.sh).
 
 ## Contenido
 
-| Ruta                | Destino             | Sistema | Qué es                                                  |
-|---------------------|---------------------|---------|---------------------------------------------------------|
-| `common/zed/`       | `~/.config/zed`     | Todos   | Editor Zed (rust-analyzer de rustup vía `path_lookup`)  |
-| `common/kitty/`     | `~/.config/kitty`   | Todos   | Terminal kitty (OpenMono Nerd, tema Material, sin barra)|
-| `common/zsh/.zshrc`        | `~/.zshrc`               | macOS/Linux | zsh: historial, autocompletado, plugins, zoxide, fzf    |
-| `common/starship/`         | `~/.config/starship.toml`| Todos   | Prompt Starship minimalista: ícono de carpeta, nombre y › |
-| `macos/rift/`       | `~/.config/rift`    | macOS   | Rift, gestor de ventanas en mosaico (atajos con Option) |
-| `macos/defaults.sh` | se ejecuta          | macOS   | Ajustes `defaults write` (bordes de ventanas)           |
+| Ruta                   | Destino                   | Sistema     | Qué es                                                          |
+|------------------------|---------------------------|-------------|-----------------------------------------------------------------|
+| `common/git/.gitconfig`| `~/.gitconfig`            | Todos       | Nombre, email privado de GitHub, `gh` como credenciales         |
+| `common/zed/`          | `~/.config/zed`           | Todos       | Editor Zed (OpenMono Nerd, rust-analyzer de rustup)             |
+| `common/kitty/`        | `~/.config/kitty`         | macOS/Linux | Terminal kitty (OpenMono Nerd, tema Material, sin barra)        |
+| `common/zsh/.zshrc`    | `~/.zshrc`                | macOS/Linux | zsh: historial, autocompletado, plugins, zoxide, fzf            |
+| `common/starship/`     | `~/.config/starship.toml` | Todos       | Prompt Starship minimalista: ícono de carpeta, nombre y ›       |
+| `common/fonts/`        | se copian                 | Todos       | OpenMono Nerd (licencia OFL, ver `OFL.txt` y `NERD-FONTS.md`)   |
+| `macos/Brewfile`       | `brew bundle`             | macOS       | Paquetes y apps de Homebrew (incluye bacon y cargo-edit)        |
+| `macos/rift/`          | `~/.config/rift`          | macOS       | Rift, gestor de ventanas en mosaico (atajos con Option)         |
+| `macos/defaults.sh`    | se ejecuta                | macOS       | Ventanas, teclado, trackpad, Finder, Dock                       |

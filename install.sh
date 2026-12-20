@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
-# Enlaza las configuraciones de este repo a su lugar en el sistema.
-# Se puede correr las veces que quieras: si algo ya existe, lo respalda en *.backup-<fecha>.
+# Deja el sistema listo desde este repo: paquetes, Rust, symlinks, fuentes y ajustes.
+# Se puede correr las veces que quieras: lo que ya está listo se salta, y si algo
+# ya existe en un destino, se respalda en *.backup-<fecha>.
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+OS="$(uname -s)"
+
+step() { printf '\n==> %s\n' "$1"; }
 
 # link <origen en el repo> <destino en el sistema>
 link() {
@@ -28,15 +32,37 @@ link() {
   echo "link    $dst -> $src"
 }
 
+# ── Paquetes (macOS: Homebrew + Brewfile) ─────────────────────────
+if [ "$OS" = "Darwin" ]; then
+  step "Homebrew"
+  if ! command -v brew >/dev/null; then
+    for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+      [ -x "$b" ] && eval "$("$b" shellenv)" && break
+    done
+  fi
+  if command -v brew >/dev/null; then
+    brew bundle --file="$DOTFILES/macos/Brewfile"
+  else
+    echo "Homebrew no está instalado: https://brew.sh (después vuelve a correr este script)"
+  fi
+fi
+
+# ── Rust (rustup) ─────────────────────────────────────────────────
+step "Rust"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+if command -v rustup >/dev/null; then
+  echo "ok      rustup $(rustup --version 2>/dev/null | head -n1 | cut -d' ' -f2)"
+else
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs |
+    sh -s -- -y --default-toolchain stable --profile default -c rust-analyzer -c rust-src
+fi
+
 # ── common/: macOS, Linux y Windows ───────────────────────────────
-# Zed (toda la carpeta: settings.json, keymap.json, themes/, etc.)
-link common/zed "$HOME/.config/zed"
-
-# kitty (terminal; macOS y Linux)
-link common/kitty "$HOME/.config/kitty"
-
-# zsh + Starship (prompt)
-link common/zsh/.zshrc "$HOME/.zshrc"
+step "Configuraciones"
+link common/git/.gitconfig "$HOME/.gitconfig"
+link common/zed "$HOME/.config/zed"                 # Zed (settings.json, keymap.json, themes/)
+link common/kitty "$HOME/.config/kitty"             # kitty (macOS y Linux)
+link common/zsh/.zshrc "$HOME/.zshrc"               # zsh
 link common/starship/starship.toml "$HOME/.config/starship.toml"
 
 # Plugins de zsh que no vienen en Homebrew: se clonan en ~/.local/share/zsh/plugins
@@ -51,11 +77,25 @@ clone_plugin() {  # clone_plugin <usuario/repo>
 }
 clone_plugin jirutka/zsh-shift-select
 
-# ── macos/: solo macOS ────────────────────────────────────────────
-if [ "$(uname -s)" = "Darwin" ]; then
-  # Rift (gestor de ventanas en mosaico)
-  link macos/rift "$HOME/.config/rift"
+# ── Fuentes ───────────────────────────────────────────────────────
+step "Fuentes"
+if [ "$OS" = "Darwin" ]; then FONT_DIR="$HOME/Library/Fonts"; else FONT_DIR="$HOME/.local/share/fonts"; fi
+mkdir -p "$FONT_DIR"
+for f in "$DOTFILES"/common/fonts/*/*.ttf; do
+  if cmp -s "$f" "$FONT_DIR/$(basename "$f")"; then
+    echo "ok      $(basename "$f")"
+  else
+    cp "$f" "$FONT_DIR/"
+    echo "copy    $(basename "$f")"
+  fi
+done
+[ "$OS" != "Darwin" ] && command -v fc-cache >/dev/null && fc-cache -f "$FONT_DIR"
 
-  # Ajustes del sistema (bordes de ventanas, etc.)
-  "$DOTFILES/macos/defaults.sh"
+# ── macos/: solo macOS ────────────────────────────────────────────
+if [ "$OS" = "Darwin" ]; then
+  step "macOS"
+  link macos/rift "$HOME/.config/rift"   # Rift (gestor de ventanas en mosaico)
+  "$DOTFILES/macos/defaults.sh"          # Ajustes del sistema
 fi
+
+printf '\nListo.\n'

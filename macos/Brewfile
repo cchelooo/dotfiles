@@ -1,0 +1,33 @@
+# Todo lo que se instala con Homebrew en macOS.
+# Instalar / poner al día:  brew bundle --file=~/Developer/dotfiles/macos/Brewfile
+# Ver qué falta:            brew bundle check --file=~/Developer/dotfiles/macos/Brewfile
+# (Rust no está aquí: se instala con rustup, ver README.)
+
+tap "acsandmann/tap"
+
+# ── Git y GitHub ────────────────────────────────────────────────────
+brew "git"
+brew "gh"
+
+# ── Shell ───────────────────────────────────────────────────────────
+brew "starship"                 # prompt
+brew "zsh-autosuggestions"      # sugerencias del historial
+brew "zsh-syntax-highlighting"  # resaltado de comandos
+brew "zoxide"                   # cd inteligente
+brew "fzf"                      # búsqueda difusa (Ctrl+R, Ctrl+T)
+
+# ── Rust ────────────────────────────────────────────────────────────
+brew "bacon"       # recompila y muestra errores al guardar
+brew "cargo-edit"  # cargo upgrade, cargo set-version
+
+# ── Gestor de ventanas ──────────────────────────────────────────────
+brew "acsandmann/tap/rift", trusted: true
+
+# ── Apps ────────────────────────────────────────────────────────────
+cask "zed"
+cask "kitty"
+
+# En este Mac se instalaron a mano (.dmg). En un Mac nuevo se pueden descomentar;
+# aquí `brew bundle` fallaría porque las apps ya existen (salvo con: brew install --cask --adopt ...).
+# cask "helium-browser"
+# cask "discord"
