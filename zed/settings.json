@@ -1,0 +1,10 @@
+// Configuración de Zed: https://zed.dev/docs/configuring-zed
+// Este archivo vive en ~/Developer/dotfiles/zed y ~/.config/zed es un symlink hacia aquí.
+{
+  "lsp": {
+    "rust-analyzer": {
+      // Usar el rust-analyzer instalado con rustup (se actualiza junto con Rust)
+      "binary": { "path_lookup": true }
+    }
+  }
+}
