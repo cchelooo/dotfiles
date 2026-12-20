@@ -595,11 +595,11 @@ comb1 = "Alt + Shift"
 "Alt + Shift + F" = "toggle_fullscreen_within_gaps"
 "comb1 + Ctrl + Space" = "toggle_focus_floating" # briefly bring focus to floating window
 
-# [cchelo] Option + "+" / Option + "-": agrandar / achicar la ventana en horizontal.
+# [cchelo] Option + Shift + "+" / Option + Shift + "-": agrandar / achicar la ventana en horizontal.
 # Se mueve la división con la ventana vecina: si la ventana está a la derecha crece
 # hacia la izquierda, y si está a la izquierda crece hacia la derecha.
-"Alt + Equal" = { resize_window_grow = "horizontal" }
-"Alt + Minus" = { resize_window_shrink = "horizontal" }
+"Alt + Shift + Equal" = { resize_window_grow = "horizontal" }
+"Alt + Shift + Minus" = { resize_window_shrink = "horizontal" }
 # Example vertical bindings for windows stacked in a scrolling-layout column:
 # "Alt + Ctrl + Equal" = { resize_window_grow = "vertical" }
 # "Alt + Ctrl + Minus" = { resize_window_shrink = "vertical" }
