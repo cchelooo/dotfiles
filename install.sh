@@ -15,7 +15,10 @@ link() {
     return
   fi
 
-  if [ -e "$dst" ] || [ -L "$dst" ]; then
+  # Un symlink viejo hacia este mismo repo (p. ej. tras mover una carpeta) se reemplaza sin respaldo
+  if [ -L "$dst" ] && [[ "$(readlink "$dst")" == "$DOTFILES"/* ]]; then
+    rm "$dst"
+  elif [ -e "$dst" ] || [ -L "$dst" ]; then
     local backup="$dst.backup-$(date +%Y%m%d-%H%M%S)"
     mv "$dst" "$backup"
     echo "backup  $dst -> $backup"
@@ -25,5 +28,15 @@ link() {
   echo "link    $dst -> $src"
 }
 
+# ── common/: macOS, Linux y Windows ───────────────────────────────
 # Zed (toda la carpeta: settings.json, keymap.json, themes/, etc.)
-link zed "$HOME/.config/zed"
+link common/zed "$HOME/.config/zed"
+
+# ── macos/: solo macOS ────────────────────────────────────────────
+if [ "$(uname -s)" = "Darwin" ]; then
+  # Rift (gestor de ventanas en mosaico)
+  link macos/rift "$HOME/.config/rift"
+
+  # Ajustes del sistema (bordes de ventanas, etc.)
+  "$DOTFILES/macos/defaults.sh"
+fi

@@ -15,6 +15,8 @@ Si algo ya existía en el destino, se respalda como `*.backup-<fecha>`.
 
 ## Contenido
 
-| Carpeta | Destino          | Qué es                                                       |
-|---------|------------------|--------------------------------------------------------------|
-| `zed/`  | `~/.config/zed`  | Editor Zed (rust-analyzer de rustup vía `path_lookup`)       |
+| Ruta                | Destino             | Sistema | Qué es                                                  |
+|---------------------|---------------------|---------|---------------------------------------------------------|
+| `common/zed/`       | `~/.config/zed`     | Todos   | Editor Zed (rust-analyzer de rustup vía `path_lookup`)  |
+| `macos/rift/`       | `~/.config/rift`    | macOS   | Rift, gestor de ventanas en mosaico (atajos con Option) |
+| `macos/defaults.sh` | se ejecuta          | macOS   | Ajustes `defaults write` (bordes de ventanas)           |

@@ -1,5 +1,5 @@
 // Configuración de Zed: https://zed.dev/docs/configuring-zed
-// Este archivo vive en ~/Developer/dotfiles/zed y ~/.config/zed es un symlink hacia aquí.
+// Este archivo vive en ~/Developer/dotfiles/common/zed y ~/.config/zed es un symlink hacia aquí.
 {
   "lsp": {
     "rust-analyzer": {
