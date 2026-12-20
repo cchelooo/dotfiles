@@ -1,6 +1,12 @@
 // Configuración de Zed: https://zed.dev/docs/configuring-zed
 // Este archivo vive en ~/Developer/dotfiles/common/zed y ~/.config/zed es un symlink hacia aquí.
 {
+  // Fuente: OpenMono Nerd (en el editor y en la terminal integrada)
+  "buffer_font_family": "OpenMono Nerd",
+  "terminal": {
+    "font_family": "OpenMono Nerd"
+  },
+
   "lsp": {
     "rust-analyzer": {
       // Usar el rust-analyzer instalado con rustup (se actualiza junto con Rust)

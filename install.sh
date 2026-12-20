@@ -32,6 +32,9 @@ link() {
 # Zed (toda la carpeta: settings.json, keymap.json, themes/, etc.)
 link common/zed "$HOME/.config/zed"
 
+# kitty (terminal; macOS y Linux)
+link common/kitty "$HOME/.config/kitty"
+
 # ── macos/: solo macOS ────────────────────────────────────────────
 if [ "$(uname -s)" = "Darwin" ]; then
   # Rift (gestor de ventanas en mosaico)
