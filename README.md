@@ -15,6 +15,9 @@ Configuración personal para macOS, Linux y Windows — empezando desde cero.
 3. Iniciar sesión en GitHub: `gh auth login`.
 4. Activar Rift: `rift service install && rift service start`, dar el permiso que pide macOS
    (Privacidad y seguridad) y luego `rift service restart`.
+5. Opcional, a mano (pide contraseña de administrador): en Privacidad y seguridad >
+   System & App Protection Override, botón ⓘ de Rift y de Claude, apagar la Live Activity.
+6. Los reemplazos de texto (Ajustes > Teclado) no están en el repo porque tienen datos personales.
 
 `install.sh` se puede correr las veces que quieras. Hace esto:
 
@@ -24,8 +27,9 @@ Configuración personal para macOS, Linux y Windows — empezando desde cero.
   (por ejemplo, desde los ajustes de Zed) queda directamente aquí, listo para hacer commit.
   Si algo ya existía en el destino, se respalda como `*.backup-<fecha>`.
 - **Plugins de zsh** que no están en Homebrew (`zsh-shift-select`): los clona en `~/.local/share/zsh/plugins`.
-- **Fuentes:** copia `common/fonts/` a `~/Library/Fonts` (macOS) o `~/.local/share/fonts` (Linux).
-- **macOS:** aplica [`macos/defaults.sh`](macos/defaults.sh).
+- **Fuentes:** copia `common/fonts/` a `~/Library/Fonts` (macOS, y las registra con
+  `macos/register-fonts.swift`) o a `~/.local/share/fonts` (Linux).
+- **macOS:** aplica [`macos/defaults.sh`](macos/defaults.sh), incluido el fondo `common/bg/lain-1.jpg`.
 
 ## Contenido
 
@@ -37,6 +41,7 @@ Configuración personal para macOS, Linux y Windows — empezando desde cero.
 | `common/zsh/.zshrc`    | `~/.zshrc`                | macOS/Linux | zsh: historial, autocompletado, plugins, zoxide, fzf            |
 | `common/starship/`     | `~/.config/starship.toml` | Todos       | Prompt Starship minimalista: ícono de carpeta, nombre y ›       |
 | `common/fonts/`        | se copian                 | Todos       | OpenMono Nerd (licencia OFL, ver `OFL.txt` y `NERD-FONTS.md`)   |
+| `common/bg/`           | fondo de pantalla         | Todos       | Fondos (`lain-1.jpg` es el que pone `defaults.sh`)              |
 | `macos/Brewfile`       | `brew bundle`             | macOS       | Paquetes y apps de Homebrew (incluye bacon y cargo-edit)        |
 | `macos/rift/`          | `~/.config/rift`          | macOS       | Rift, gestor de ventanas en mosaico (atajos con Option)         |
-| `macos/defaults.sh`    | se ejecuta                | macOS       | Ventanas, teclado, trackpad, Finder, Dock                       |
+| `macos/defaults.sh`    | se ejecuta                | macOS       | Apariencia, teclado, trackpad, Finder, capturas, Dock, fondo    |

@@ -85,11 +85,19 @@ for f in "$DOTFILES"/common/fonts/*/*.ttf; do
   if cmp -s "$f" "$FONT_DIR/$(basename "$f")"; then
     echo "ok      $(basename "$f")"
   else
-    cp "$f" "$FONT_DIR/"
+    cp -X "$f" "$FONT_DIR/"   # -X: sin atributos extendidos (p. ej. la cuarentena de una descarga)
     echo "copy    $(basename "$f")"
   fi
 done
-[ "$OS" != "Darwin" ] && command -v fc-cache >/dev/null && fc-cache -f "$FONT_DIR"
+if [ "$OS" = "Darwin" ]; then
+  # macOS no siempre registra solo las fuentes copiadas: se registran explícitamente
+  fonts=()
+  for f in "$DOTFILES"/common/fonts/*/*.ttf; do fonts+=("$FONT_DIR/$(basename "$f")"); done
+  xattr -d com.apple.quarantine "${fonts[@]}" 2>/dev/null || true
+  command -v swift >/dev/null && swift "$DOTFILES/macos/register-fonts.swift" "${fonts[@]}"
+elif command -v fc-cache >/dev/null; then
+  fc-cache -f "$FONT_DIR"
+fi
 
 # ── macos/: solo macOS ────────────────────────────────────────────
 if [ "$OS" = "Darwin" ]; then
