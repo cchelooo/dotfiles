@@ -1,0 +1,43 @@
+/* Barra estilo Windows 95 en tonos hueso. El relieve sale de los bordes:
+   claro arriba/izquierda y oscuro abajo/derecha = botón levantado; al revés = hundido. */
+@define-color hueso   #dcdacb;
+@define-color papel   #f4f2e6;
+@define-color sombra  #c4c1b0;
+@define-color borde   #8f8b7c;
+@define-color tinta   #151318;
+@define-color granate #7a1f22;
+
+* { font-family: "Terminess Nerd Font"; font-size: 16px; border-radius: 0; min-height: 0; box-shadow: none; text-shadow: none; }
+
+window#waybar { background: @hueso; color: @tinta; border-top: 2px solid @papel; }
+
+/* Levantado */
+#custom-start, #workspaces button, #taskbar button {
+  margin: 3px 0 3px 4px; padding: 0 9px;
+  color: @tinta; background: @hueso;
+  border: 2px solid; border-color: @papel @borde @borde @papel;
+}
+#custom-start { font-weight: bold; }
+#workspaces { margin: 0 6px; }
+#workspaces button { margin-left: 2px; padding: 0 6px; }
+#workspaces button.empty { color: @borde; }
+#custom-start:hover, #workspaces button:hover, #taskbar button:hover { background: @papel; }
+
+/* Hundido */
+#workspaces button.active, #taskbar button.active {
+  background: @sombra; font-weight: bold;
+  border-color: @borde @papel @papel @borde;
+}
+#workspaces button.active { background: @granate; color: @papel; }
+
+/* Bandeja: un solo hueco hundido */
+.modules-right {
+  margin: 3px 4px; padding: 0 4px;
+  border: 1px solid; border-color: @borde @papel @papel @borde;
+}
+#tray, #network, #bluetooth, #wireplumber, #battery, #clock { padding: 0 7px; }
+#battery.warning { color: @granate; }
+#battery.critical { background: @granate; color: @papel; }
+
+tooltip { background: @papel; border: 1px solid @tinta; }
+tooltip label { color: @tinta; }

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Pone el fondo de pantalla. Los fondos están en ~/Pictures/bg (PNG).
+# Uso: wallpaper              pone el último que usaste
+#      wallpaper next    pasa al siguiente
+#      wallpaper nagato       pone ese (sin .png)
+set -euo pipefail
+dir=~/Pictures/bg
+actual=~/.local/state/niri/wallpaper.png # hyprlock y swaylock leen este enlace
+mkdir -p "$(dirname "$actual")"
+
+case "${1:-}" in
+  "") [ -e "$actual" ] || ln -sfn "$dir/lain.png" "$actual" ;;
+  next)
+    fondos=("$dir"/*.png)
+    nuevo=${fondos[0]}
+    for i in "${!fondos[@]}"; do
+      if [ "${fondos[$i]}" = "$(readlink "$actual")" ]; then
+        nuevo=${fondos[$(((i + 1) % ${#fondos[@]}))]}
+      fi
+    done
+    ln -sfn "$nuevo" "$actual" ;;
+  *)
+    [ -f "$dir/$1.png" ] || { echo "Not found: $dir/$1.png" >&2; exit 1; }
+    ln -sfn "$dir/$1.png" "$actual" ;;
+esac
+
+# El nuevo se dibuja encima antes de cerrar el anterior, así no parpadea
+viejos=$(pgrep swaybg || true)
+setsid -f swaybg -m fill -c '#dcdacb' -i "$actual" >/dev/null 2>&1
+sleep 0.4
+[ -z "$viejos" ] || kill $viejos 2>/dev/null || true

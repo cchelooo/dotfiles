@@ -28,6 +28,7 @@ zstyle ':completion:*' menu select                       # menú navegable con f
 # (install.sh clona ahí los que no vienen en Homebrew).
 plugin_dirs=(
   ${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/share}
+  /run/current-system/sw/share   # NixOS
   /usr/share/zsh/plugins   # Arch
   /usr/share               # Debian / Ubuntu
   ~/.local/share/zsh/plugins

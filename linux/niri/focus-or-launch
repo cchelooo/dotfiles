@@ -1,0 +1,11 @@
+#!/bin/sh
+# focus-or-launch <regex del app-id> <comando>: enfoca la app si está abierta; si no, la abre.
+# Equivale al `open -a` que usa Rift en macOS.
+id=$(niri msg --json windows | jq -r --arg app "$1" '
+  [.[] | select((.app_id // "") | test($app; "i"))]
+  | sort_by(.focus_timestamp.secs // 0) | last | .id // empty')
+if [ -n "$id" ]; then
+  exec niri msg action focus-window --id "$id"
+fi
+shift
+exec "$@"

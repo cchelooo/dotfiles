@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Bone",
+  "version": "1.0",
+  "description": "Bone rice theme",
+  "theme": {
+    "images": { "theme_ntp_background": "lain.png" },
+    "colors": {
+      "frame": [220, 218, 203], "frame_inactive": [220, 218, 203],
+      "toolbar": [220, 218, 203], "toolbar_text": [21, 19, 24], "toolbar_button_icon": [21, 19, 24],
+      "tab_text": [122, 31, 34], "tab_background_text": [85, 82, 74], "tab_background_text_inactive": [107, 103, 92],
+      "background_tab": [220, 218, 203], "background_tab_inactive": [220, 218, 203],
+      "omnibox_background": [244, 242, 230], "omnibox_text": [21, 19, 24],
+      "bookmark_text": [21, 19, 24], "button_background": [220, 218, 203],
+      "ntp_background": [220, 218, 203], "ntp_text": [21, 19, 24], "ntp_link": [122, 31, 34]
+    },
+    "properties": { "ntp_background_alignment": "right bottom", "ntp_background_repeat": "no-repeat" }
+  }
+}

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Convierte cualquier imagen al estilo del rice: 7 colores y tramado de píxeles.
+# Uso: dither input.jpg output.png [tamaño del píxel: 2] [brillo: 105] [lado: center|west|east|fit]
+# Necesita ImageMagick (viene en rice.nix).
+set -euo pipefail
+in=$1 out=$2 px=${3:-2} brillo=${4:-105} lado=${5:-center}
+w=$((2560 / px)) h=$((1600 / px))
+
+# hueso, sombra, tinta, granate, rojo, índigo, lavanda
+paleta=(xc:'#dcdacb' xc:'#c4c1b0' xc:'#151318' xc:'#5c1618' xc:'#a23a34' xc:'#3b3750' xc:'#77718c')
+
+colores=$(mktemp --suffix=.png)
+trap 'rm -f "$colores"' EXIT
+magick -size 1x1 "${paleta[@]}" +append "$colores"
+
+# 1. achicar  2. teñir el blanco a hueso  3. tramar con la paleta  4. agrandar sin suavizar
+recorte=^; [ "$lado" = fit ] && recorte= lado=center  # fit: sin recortar, rellena los bordes
+magick "$in" -resize "${w}x${h}$recorte" -background white -gravity "$lado" -extent "${w}x${h}" \
+  -modulate "$brillo,115" \( +clone -fill '#dcdacb' -colorize 100 \) -compose multiply -composite \
+  -ordered-dither o4x4,8 +dither -remap "$colores" \
+  -filter point -resize 2560x1600! "$out"

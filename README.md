@@ -42,6 +42,11 @@ Configuración personal para macOS, Linux y Windows — empezando desde cero.
 | `common/starship/`     | `~/.config/starship.toml` | Todos       | Prompt Starship minimalista: ícono de carpeta, nombre y ›       |
 | `common/fonts/`        | se copian                 | Todos       | OpenMono Nerd (licencia OFL, ver `OFL.txt` y `NERD-FONTS.md`)   |
 | `common/bg/`           | fondo de pantalla         | Todos       | Fondos (`lain-1.jpg` es el que pone `defaults.sh`)              |
+| `linux/niri/`          | `~/.config/niri`          | Linux       | niri, gestor de ventanas (atajos de Rift con Option)            |
+| `linux/waybar/`, `fuzzel/`, `mako/` | `~/.config/...` | Linux   | Barra, menú de apps y notificaciones para niri                  |
+| `linux/fastfetch/`, `kde/` | `~/.config/fastfetch`, `~/.local/share/color-schemes` | Linux | Ficha del sistema y colores "bone" para apps de KDE |
+| `linux/icons/build` | `~/.local/share/icons/Bone95` | Linux | Íconos retro: Chicago95 más las apps que le faltan |
+| `linux/helium/`        | `chrome://extensions`     | Linux       | Tema "Bone" para Helium (Load unpacked)                         |
 | `macos/Brewfile`       | `brew bundle`             | macOS       | Paquetes y apps de Homebrew (incluye bacon y cargo-edit)        |
 | `macos/rift/`          | `~/.config/rift`          | macOS       | Rift, gestor de ventanas en mosaico (atajos con Option)         |
 | `macos/defaults.sh`    | se ejecuta                | macOS       | Apariencia, teclado, trackpad, Finder, capturas, Dock, fondo    |

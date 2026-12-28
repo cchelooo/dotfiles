@@ -85,7 +85,11 @@ for f in "$DOTFILES"/common/fonts/*/*.ttf; do
   if cmp -s "$f" "$FONT_DIR/$(basename "$f")"; then
     echo "ok      $(basename "$f")"
   else
-    cp -X "$f" "$FONT_DIR/"   # -X: sin atributos extendidos (p. ej. la cuarentena de una descarga)
+    if [ "$OS" = "Darwin" ]; then
+      cp -X "$f" "$FONT_DIR/"   # -X: sin atributos extendidos (p. ej. la cuarentena de una descarga)
+    else
+      cp "$f" "$FONT_DIR/"      # el cp de GNU (Linux) no tiene -X
+    fi
     echo "copy    $(basename "$f")"
   fi
 done
@@ -97,6 +101,18 @@ if [ "$OS" = "Darwin" ]; then
   command -v swift >/dev/null && swift "$DOTFILES/macos/register-fonts.swift" "${fonts[@]}"
 elif command -v fc-cache >/dev/null; then
   fc-cache -f "$FONT_DIR"
+fi
+
+# ── linux/: solo Linux ────────────────────────────────────────────
+if [ "$OS" = "Linux" ]; then
+  step "Linux"
+  link linux/niri "$HOME/.config/niri"       # niri (gestor de ventanas)
+  link linux/waybar "$HOME/.config/waybar"   # barra
+  link linux/fuzzel "$HOME/.config/fuzzel"   # menú de apps
+  link linux/mako "$HOME/.config/mako"       # notificaciones
+  link linux/fastfetch "$HOME/.config/fastfetch"  # ficha del sistema
+  link linux/kde/Bone.colors "$HOME/.local/share/color-schemes/Bone.colors"  # colores de Dolphin y KDE
+  [ -d /run/current-system/sw/share/icons/Chicago95 ] && "$DOTFILES/linux/icons/build" || true  # íconos retro
 fi
 
 # ── macos/: solo macOS ────────────────────────────────────────────

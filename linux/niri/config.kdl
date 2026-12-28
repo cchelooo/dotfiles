@@ -1,0 +1,246 @@
+// Configuración de niri: https://github.com/niri-wm/niri/wiki
+// Vive en dotfiles/linux/niri y ~/.config/niri es un symlink hacia aquí.
+// Se recarga sola al guardar. Para revisarla: niri validate
+//
+// Los atajos imitan a Rift (Option) y a macOS (Command). keyd traduce Command
+// ANTES de que llegue a niri, así que aquí se ve lo que keyd envía:
+//   Command+Espacio -> Alt+Space
+//   Command+Q    -> Alt+F4      Command+Tab     -> Super+Tab
+//   Command+otra tecla -> Ctrl+tecla            Command derecho = Super
+
+// ── Equipo ──────────────────────────────────────────────────────────
+debug {
+    // En los Mac con Linux la GPU y la pantalla son dispositivos separados:
+    // sin esto niri puede quedar en negro.
+    render-drm-device "/dev/dri/renderD128"
+}
+
+output "eDP-1" {
+    scale 1.5 // igual que en KDE
+}
+
+input {
+    // Tecla "Mod": con Option apretado, arrastra una ventana desde cualquier parte
+    // (clic izquierdo = mover, clic derecho = cambiar tamaño). No puede ser el Command
+    // izquierdo: keyd lo convierte en Ctrl, y Ctrl+clic lo usan las apps.
+    mod-key "Alt"
+
+    keyboard {
+        xkb { layout "us"; }
+        repeat-delay 250
+        repeat-rate 33
+    }
+    touchpad {
+        tap
+        dwt // ignora el trackpad mientras escribes
+        natural-scroll
+        click-method "clickfinger" // dos dedos = clic derecho
+        scroll-factor 0.3
+    }
+
+    // Como en Rift: el foco sigue al mouse y el mouse sigue al foco.
+    // 0% = no enfocar ventanas si eso obliga a desplazar la vista.
+    focus-follows-mouse max-scroll-amount="0%"
+    warp-mouse-to-focus
+}
+
+cursor {
+    xcursor-theme "Hackneyed"
+    xcursor-size 24
+    hide-when-typing
+}
+
+// ── Apariencia ──────────────────────────────────────────────────────
+prefer-no-csd // sin barras de título: el nombre de cada ventana está en la barra de tareas
+
+layout {
+    gaps 12 // 0 = sin márgenes, como en Rift
+    center-focused-column "never"
+    always-center-single-column
+
+    default-column-width { proportion 0.5; }
+    preset-column-widths { // Option+R los recorre
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        proportion 1.0
+    }
+
+    focus-ring { off; }
+    border {
+        width 2
+        active-color "#151318"
+        inactive-color "#8f8b7c"
+    }
+    shadow { // sombra dura, sin difuminar
+        on
+        softness 0
+        spread 0
+        offset x=5 y=5
+        color "#151318"
+        inactive-color "#8f8b7c"
+    }
+    background-color "#dcdacb"
+
+    tab-indicator { // columnas apiladas (Option+,)
+        place-within-column
+        width 4
+        gap 2
+        active-color "#7a1f22"
+        inactive-color "#8f8b7c"
+    }
+}
+
+animations { // Rift: 0.1 s, ease_out_cubic
+    workspace-switch         { duration-ms 100; curve "ease-out-cubic"; }
+    horizontal-view-movement { duration-ms 100; curve "ease-out-cubic"; }
+    window-movement          { duration-ms 100; curve "ease-out-cubic"; }
+    window-resize            { duration-ms 100; curve "ease-out-cubic"; }
+    window-open              { duration-ms 100; curve "ease-out-cubic"; }
+    window-close             { duration-ms 100; curve "ease-out-cubic"; }
+}
+
+window-rule { // esquinas rectas
+    geometry-corner-radius 0
+    clip-to-geometry true
+}
+
+window-rule { // si una app pide abrir maximizada, niri le quitaría borde, sombra y márgenes
+    open-maximized-to-edges false
+}
+
+window-rule { // estas usan todo el ancho, pero con su borde
+    match app-id="^dev.zed.Zed$"
+    match app-id="^helium$"
+    open-maximized true
+}
+
+window-rule { // Rift: Finder flota. Aquí, Dolphin
+    match app-id=r#"^org\.kde\.dolphin$"#
+    open-floating true
+    default-column-width { fixed 1000; }
+    default-window-height { fixed 650; }
+}
+
+window-rule {
+    match title="^Picture.in.[Pp]icture$"
+    open-floating true
+}
+
+// ── Espacios ────────────────────────────────────────────────────────
+// Cinco fijos, como en Rift. niri siempre deja uno vacío extra al final.
+workspace "1"
+workspace "2"
+workspace "3"
+workspace "4"
+workspace "5"
+
+// ── Sesión ──────────────────────────────────────────────────────────
+environment {
+    QT_QPA_PLATFORMTHEME "kde"  // las apps de KDE conservan su tema
+    QT_STYLE_OVERRIDE "Windows"  // botones con relieve en Dolphin y otras apps de KDE
+    XDG_MENU_PREFIX "plasma-"   // "Abrir con..." de Dolphin
+    NIXOS_OZONE_WL "1"          // apps Electron en Wayland nativo
+}
+
+spawn-at-startup "waybar"
+spawn-at-startup "mako"
+spawn-sh-at-startup "~/.config/niri/wallpaper"
+// 10 min: bloquear. 11 min: apagar la pantalla. También bloquea antes de suspender.
+spawn-sh-at-startup "swayidle -w timeout 600 ~/.config/niri/lock timeout 660 'niri msg action power-off-monitors' before-sleep ~/.config/niri/lock"
+
+screenshot-path "~/Pictures/screenshots/%Y-%m-%d %H.%M.%S.png"
+
+hotkey-overlay {
+    hide-not-bound
+}
+
+// ── Command+Tab ─────────────────────────────────────────────────────
+recent-windows {
+    binds {
+        Super+Tab         { next-window; }
+        Super+Shift+Tab   { previous-window; }
+        Super+Grave       { next-window     filter="app-id"; }
+        Super+Shift+Grave { previous-window filter="app-id"; }
+    }
+}
+
+// ── Atajos ──────────────────────────────────────────────────────────
+// Los de fábrica, con el Command derecho. Los de abajo tienen prioridad.
+include "default-binds.kdl"
+
+binds {
+    // macOS (Command, ya traducido por keyd)
+    Alt+Space repeat=false hotkey-overlay-title="App menu (Command+Space)" { spawn-sh "pkill fuzzel || fuzzel"; }
+    Alt+F4    repeat=false hotkey-overlay-title="Close window (Command+Q)" { close-window; }
+    Super+L   repeat=false hotkey-overlay-title="Lock screen (Control+Command+Q)" { spawn-sh "~/.config/niri/lock"; }
+    Ctrl+Shift+3 hotkey-overlay-title="Screenshot: screen (Command+Shift+3)" { screenshot-screen; }
+    Ctrl+Shift+4 hotkey-overlay-title="Screenshot: area (Command+Shift+4)" { screenshot; }
+    Ctrl+Shift+5 hotkey-overlay-title="Screenshot: window (Command+Shift+5)" { screenshot-window; }
+    Ctrl+Up   repeat=false hotkey-overlay-title="Overview (Control+Up)" { toggle-overview; }
+
+    // Rift: mover el foco
+    Alt+H hotkey-overlay-title="Focus column left" { focus-column-left; }
+    Alt+J { focus-window-down; }
+    Alt+K { focus-window-up; }
+    Alt+L hotkey-overlay-title="Focus column right" { focus-column-right; }
+
+    // Rift: mover la ventana
+    Alt+Shift+H hotkey-overlay-title="Move column left" { move-column-left; }
+    Alt+Shift+J { move-window-down; }
+    Alt+Shift+K { move-window-up; }
+    Alt+Shift+L hotkey-overlay-title="Move column right" { move-column-right; }
+
+    // Rift: espacios (al mover una ventana, el foco la sigue)
+    Alt+1 { focus-workspace "1"; }
+    Alt+2 { focus-workspace "2"; }
+    Alt+3 { focus-workspace "3"; }
+    Alt+4 { focus-workspace "4"; }
+    Alt+5 { focus-workspace "5"; }
+    Alt+Shift+1 { move-window-to-workspace "1"; }
+    Alt+Shift+2 { move-window-to-workspace "2"; }
+    Alt+Shift+3 { move-window-to-workspace "3"; }
+    Alt+Shift+4 { move-window-to-workspace "4"; }
+    Alt+Shift+5 { move-window-to-workspace "5"; }
+    Alt+Tab repeat=false { focus-workspace-previous; }
+
+    // Rift: juntar, apilar y separar
+    Alt+Slash       hotkey-overlay-title="Join or split left" { consume-or-expel-window-left; }
+    Alt+Shift+Slash hotkey-overlay-title="Join or split right" { consume-or-expel-window-right; }
+    Alt+Comma       hotkey-overlay-title="Stack column as tabs" { toggle-column-tabbed-display; }
+    Alt+Ctrl+E      { expel-window-from-column; }
+
+    // Rift: flotar, pantalla completa y tamaño
+    Alt+Shift+Space hotkey-overlay-title="Toggle floating" { toggle-window-floating; }
+    Alt+Shift+Ctrl+Space hotkey-overlay-title="Focus: floating / tiling" { switch-focus-between-floating-and-tiling; }
+    Alt+F       { fullscreen-window; }
+    Alt+Shift+F hotkey-overlay-title="Maximize column" { maximize-column; }
+    Alt+Shift+Equal { set-column-width "+5%"; }
+    Alt+Shift+Minus { set-column-width "-5%"; }
+    Alt+R           hotkey-overlay-title="Width: 1/3, 1/2, 2/3, full" { switch-preset-column-width; }
+
+    // Rift: abrir apps (o ir a ellas si ya están abiertas)
+    Alt+W repeat=false hotkey-overlay-title="Helium"  { spawn-sh "~/.config/niri/focus-or-launch '^helium$' helium"; }
+    Alt+T repeat=false hotkey-overlay-title="kitty"   { spawn-sh "~/.config/niri/focus-or-launch '^kitty$' kitty"; }
+    Alt+E repeat=false hotkey-overlay-title="Dolphin" { spawn-sh "~/.config/niri/focus-or-launch 'dolphin$' dolphin"; }
+
+    // Rift: salir de la sesión (pide confirmación)
+    Alt+Ctrl+Q hotkey-overlay-title="Quit niri" { quit; }
+
+    // Fondo de pantalla
+    Alt+B repeat=false hotkey-overlay-title="Next wallpaper" { spawn-sh "~/.config/niri/wallpaper next"; }
+
+    // Ver esta lista
+    Alt+Ctrl+Slash hotkey-overlay-title="Show this list" { show-hotkey-overlay; }
+
+    // Teclas de volumen, música y brillo
+    XF86AudioRaiseVolume  allow-when-locked=true { spawn-sh "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"; }
+    XF86AudioLowerVolume  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
+    XF86AudioMute         allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute      allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    XF86AudioPlay         allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioPrev         allow-when-locked=true { spawn "playerctl" "previous"; }
+    XF86AudioNext         allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+5%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "--min-value=1%" "set" "5%-"; }
+}

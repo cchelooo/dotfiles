@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Crea el tema de íconos Bone95: Chicago95 más íconos retro para las apps que no lo traen.
+# Para sumar una app: agrega una línea "ícono-de-la-app ícono-de-Chicago95" y vuelve a correrlo.
+# El nombre del ícono sale en la línea Icon= de su archivo .desktop.
+set -euo pipefail
+src=/run/current-system/sw/share/icons/Chicago95/apps
+dst=~/.local/share/icons/Bone95
+sizes=(16 24 32 48)
+mkdir -p "$dst"
+
+{
+  printf '[Icon Theme]\nName=Bone95\nComment=Chicago95 with more apps\nInherits=Chicago95,breeze,hicolor\nDirectories='
+  printf 'apps/%s,' "${sizes[@]}"; echo
+  for s in "${sizes[@]}"; do printf '\n[apps/%s]\nSize=%s\nContext=Applications\nType=Fixed\n' "$s" "$s"; done
+} > "$dst/index.theme"
+
+while read -r app icon; do
+  [ -n "$app" ] || continue
+  for s in "${sizes[@]}"; do
+    mkdir -p "$dst/apps/$s"
+    if [ -e "$src/$s/$icon.png" ]; then ln -sfn "$src/$s/$icon.png" "$dst/apps/$s/$app.png"; fi
+  done
+done <<'APPS'
+helium internet-web-browser
+kitty utilities-terminal
+zed accessories-text-editor
+org.kde.dolphin system-file-manager
+system-file-manager system-file-manager
+kate gedit
+kwrite leafpad
+ark file-roller
+okular evince
+gwenview gthumb
+elisa multimedia-audio-player
+spectacle applets-screenshooter
+plasmadiscover softwarecenter
+kwalletmanager seahorse
+tools-report-bug apport
+org.kde.merkuro.calendar office-calendar
+org.kde.merkuro.contact office-address-book
+org.kde.merkuro.mail internet-mail
+kontact evolution
+kontact-import-wizard internet-mail
+ktnef internet-mail
+akonadiconsole office-database
+nix-snowflake help-browser
+org.kde.qrca scanner
+APPS
+echo "ok      $dst"

@@ -2,9 +2,26 @@
 // Este archivo vive en ~/Developer/dotfiles/common/zed y ~/.config/zed es un symlink hacia aquí.
 {
   // Fuente: OpenMono Nerd (en el editor y en la terminal integrada)
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false
+  },
+  "vim_mode": true,
   "buffer_font_family": "OpenMono Nerd",
   "terminal": {
     "font_family": "OpenMono Nerd"
+  },
+
+  // Solo Linux: el tema "Bone" del rice (themes/bone.json) y Terminus
+  "linux": {
+    "theme": "Bone",
+    "window_decorations": "server", // sin esquinas redondas: el borde lo pone niri
+    "ui_font_family": "Terminess Nerd Font",
+    "ui_font_size": 16,
+    "buffer_font_family": "Terminess Nerd Font",
+    "buffer_font_size": 17,
+    "terminal": { "font_family": "Terminess Nerd Font", "font_size": 17 }
   },
 
   "lsp": {

@@ -1,0 +1,13 @@
+# Notificaciones de niri. Opciones: man 5 mako
+font=Terminess Nerd Font 12
+background-color=#f4f2e6
+text-color=#151318
+border-color=#151318
+border-size=2
+border-radius=0
+padding=12
+anchor=bottom-right
+default-timeout=6000
+
+[urgency=critical]
+border-color=#a23a34
