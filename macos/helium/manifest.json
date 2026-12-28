@@ -11,14 +11,14 @@
     },
     "colors": {
       "frame": [
-        196,
-        193,
-        176
+        220,
+        218,
+        203
       ],
       "frame_inactive": [
-        196,
-        193,
-        176
+        220,
+        218,
+        203
       ],
       "toolbar": [
         220,
@@ -41,24 +41,24 @@
         34
       ],
       "tab_background_text": [
-        21,
-        19,
-        24
+        85,
+        82,
+        74
       ],
       "tab_background_text_inactive": [
-        21,
-        19,
-        24
+        107,
+        103,
+        92
       ],
       "background_tab": [
-        196,
-        193,
-        176
+        220,
+        218,
+        203
       ],
       "background_tab_inactive": [
-        196,
-        193,
-        176
+        220,
+        218,
+        203
       ],
       "omnibox_background": [
         244,
