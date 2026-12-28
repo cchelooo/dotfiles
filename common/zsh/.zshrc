@@ -52,5 +52,12 @@ command -v fzf >/dev/null && source <(fzf --zsh)
 # Starship: el prompt (config en ~/.config/starship.toml)
 command -v starship >/dev/null && eval "$(starship init zsh)"
 
+# ── Teclas ──────────────────────────────────────────────────────────
+# La terminal envía códigos y zsh decide qué hace cada uno. Para ver el de una tecla: Ctrl+V y la tecla.
+# En Linux, keyd convierte Option+Borrar y Option+←/→ en Ctrl+tecla.
+bindkey '^H'      backward-kill-word   # Option+Borrar: borrar una palabra
+bindkey '^[[1;5D' backward-word        # Option+←
+bindkey '^[[1;5C' forward-word         # Option+→
+
 # ── Resaltado de sintaxis (tiene que ir al final) ───────────────────
 load_plugin zsh-syntax-highlighting zsh-syntax-highlighting.zsh
