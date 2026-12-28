@@ -82,7 +82,7 @@ require("bars")
 require("start")
 
 -- ── Completion ──────────────────────────────────────────────────────
--- Suggests while you type: rust-analyzer first, words from open files when it has nothing.
+-- Suggests while you type: the language server first, words from open files when it has nothing.
 -- Also shows the arguments of the function you are calling.
 -- Tab accepts, arrows or Ctrl+N/P choose, Enter is a new line unless you chose something.
 o.complete = ".,w,b"
@@ -90,6 +90,8 @@ o.completeopt = "menuone,noselect,fuzzy"
 require("mini.completion").setup({
   lsp_completion = {
     process_items = function(items, base)
+      -- tsc also offers plain words, even the one you are typing: skip those
+      items = vim.tbl_filter(function(item) return item.kind ~= vim.lsp.protocol.CompletionItemKind.Text end, items)
       return MiniCompletion.default_process_items(items, base, { filtersort = "fuzzy" })
     end,
   },
@@ -107,8 +109,9 @@ vim.keymap.set({ "i", "s" }, "<S-Tab>", function()
   return vim.snippet.active({ direction = -1 }) and "<Cmd>lua vim.snippet.jump(-1)<CR>" or "<S-Tab>"
 end, { expr = true, desc = "Previous field" })
 
--- ── Rust ────────────────────────────────────────────────────────────
--- For another language, add its vim.lsp.config() and vim.lsp.enable() here.
+-- ── Languages ───────────────────────────────────────────────────────
+-- Rust: rust-analyzer. JavaScript and TypeScript: tsc 7. Python: ty. C and C++: clangd.
+-- For another one, add its vim.lsp.config() here and its name to the list below.
 vim.lsp.config("rust_analyzer", {
   cmd = { "rust-analyzer" },
   filetypes = { "rust" },
@@ -122,7 +125,24 @@ vim.lsp.config("rust_analyzer", {
     start(vim.fs.root(buf, "Cargo.lock") or vim.fs.root(buf, "Cargo.toml"))
   end,
 })
-vim.lsp.enable("rust_analyzer")
+vim.lsp.config("typescript", {
+  cmd = { "tsc", "--lsp", "--stdio" },
+  filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
+  root_markers = { { "tsconfig.json", "jsconfig.json", "package.json" }, ".git" },
+})
+vim.lsp.config("ty", {
+  cmd = { "ty", "server" },
+  filetypes = { "python" },
+  root_markers = { { "ty.toml", "pyproject.toml", "requirements.txt" }, ".git" },
+})
+vim.lsp.config("clangd", {
+  cmd = { "clangd" },
+  filetypes = { "c", "cpp" },
+  root_markers = { { ".clangd", "compile_commands.json", "compile_flags.txt" }, ".git" },
+})
+for _, name in ipairs({ "rust_analyzer", "typescript", "ty", "clangd" }) do
+  if vim.fn.executable(vim.lsp.config[name].cmd[1]) == 1 then vim.lsp.enable(name) end
+end
 
 vim.diagnostic.config({
   virtual_text = { prefix = "■", spacing = 3 },
@@ -139,7 +159,7 @@ end
 on("LspAttach", {
   callback = function(ev)
     local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
-    if client:supports_method("textDocument/formatting") then
+    if client.name == "rust_analyzer" then -- only Rust has one official style; elsewhere use gq
       on("BufWritePre", {
         buffer = ev.buf,
         callback = function() vim.lsp.buf.format({ bufnr = ev.buf, id = client.id, timeout_ms = 2000 }) end,

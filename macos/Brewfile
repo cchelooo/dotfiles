@@ -18,7 +18,9 @@ brew "fzf"                      # búsqueda difusa (Ctrl+R, Ctrl+T)
 
 # ── Neovim ──────────────────────────────────────────────────────────
 brew "neovim"
-brew "ripgrep"  # buscar texto en el proyecto (Espacio f g)
+brew "ripgrep"     # buscar texto en el proyecto (Espacio f g)
+brew "typescript"  # sugerencias de JavaScript y TypeScript (tsc 7 o más nuevo)
+brew "ty"          # sugerencias de Python (C y C++ usan clangd, que viene con macOS)
 
 # ── Rust ────────────────────────────────────────────────────────────
 brew "bacon"       # recompila y muestra errores al guardar

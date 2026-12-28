@@ -37,7 +37,7 @@ Configuración personal para macOS, Linux y Windows — empezando desde cero.
 |------------------------|---------------------------|-------------|-----------------------------------------------------------------|
 | `common/git/.gitconfig`| `~/.gitconfig`            | Todos       | Nombre, email privado de GitHub, `gh` como credenciales         |
 | `common/zed/`          | `~/.config/zed`           | Todos       | Editor Zed (tema "Bone", Terminus, rust-analyzer de rustup)     |
-| `common/nvim/`         | `~/.config/nvim`          | Todos       | Neovim 0.12+ (tema "bone", un solo plugin: mini.nvim)           |
+| `common/nvim/`         | `~/.config/nvim`          | Todos       | Neovim 0.12+ (tema "bone"; Rust, JS/TS, Python, C/C++)          |
 | `common/kitty/`        | `~/.config/kitty`         | macOS/Linux | Terminal kitty (extras en `macos.conf` y `linux.conf`)          |
 | `common/zsh/.zshrc`    | `~/.zshrc`                | macOS/Linux | zsh: historial, autocompletado, plugins, zoxide, fzf            |
 | `common/starship/`     | `~/.config/starship.toml` | Todos       | Prompt Starship minimalista: ícono de carpeta, nombre y ›       |
@@ -47,7 +47,8 @@ Configuración personal para macOS, Linux y Windows — empezando desde cero.
 | `linux/waybar/`, `fuzzel/`, `mako/` | `~/.config/...` | Linux   | Barra, menú de apps y notificaciones para niri                  |
 | `linux/fastfetch/`, `kde/` | `~/.config/fastfetch`, `~/.local/share/color-schemes` | Linux | Ficha del sistema y colores "bone" para apps de KDE |
 | `linux/icons/build` | `~/.local/share/icons/Bone95` | Linux | Íconos retro: Chicago95 más las apps que le faltan |
-| `linux/helium/`        | `chrome://extensions`     | macOS/Linux | Tema "Bone" para Helium (Load unpacked)                         |
+| `linux/helium/`        | `chrome://extensions`     | Linux       | Tema "Bone" para Helium (Load unpacked)                         |
 | `macos/Brewfile`       | `brew bundle`             | macOS       | Paquetes y apps de Homebrew (incluye bacon y cargo-edit)        |
+| `macos/helium/`        | `chrome://extensions`     | macOS       | Tema "Bone" para Helium en el Mac (Load unpacked)               |
 | `macos/rift/`          | `~/.config/rift`          | macOS       | Rift, gestor de ventanas en mosaico (atajos con Option)         |
 | `macos/defaults.sh`    | se ejecuta                | macOS       | Apariencia, teclado, trackpad, Finder, capturas, Dock, fondo    |

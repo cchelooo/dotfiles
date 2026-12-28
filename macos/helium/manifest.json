@@ -1,0 +1,116 @@
+{
+  "manifest_version": 3,
+  "name": "Bone",
+  "version": "1.0",
+  "description": "Bone theme for macOS",
+  "theme": {
+    "images": {
+      "theme_ntp_background": "lain.png",
+      "theme_frame": "frame.png",
+      "theme_frame_inactive": "frame.png"
+    },
+    "colors": {
+      "frame": [
+        196,
+        193,
+        176
+      ],
+      "frame_inactive": [
+        196,
+        193,
+        176
+      ],
+      "toolbar": [
+        220,
+        218,
+        203
+      ],
+      "toolbar_text": [
+        21,
+        19,
+        24
+      ],
+      "toolbar_button_icon": [
+        21,
+        19,
+        24
+      ],
+      "tab_text": [
+        122,
+        31,
+        34
+      ],
+      "tab_background_text": [
+        21,
+        19,
+        24
+      ],
+      "tab_background_text_inactive": [
+        21,
+        19,
+        24
+      ],
+      "background_tab": [
+        196,
+        193,
+        176
+      ],
+      "background_tab_inactive": [
+        196,
+        193,
+        176
+      ],
+      "omnibox_background": [
+        244,
+        242,
+        230
+      ],
+      "omnibox_text": [
+        21,
+        19,
+        24
+      ],
+      "bookmark_text": [
+        21,
+        19,
+        24
+      ],
+      "button_background": [
+        220,
+        218,
+        203
+      ],
+      "ntp_background": [
+        220,
+        218,
+        203
+      ],
+      "ntp_text": [
+        21,
+        19,
+        24
+      ],
+      "ntp_link": [
+        122,
+        31,
+        34
+      ]
+    },
+    "properties": {
+      "ntp_background_alignment": "right bottom",
+      "ntp_background_repeat": "no-repeat"
+    },
+    "tints": {
+      "frame": [
+        -1,
+        -1,
+        -1
+      ],
+      "frame_inactive": [
+        -1,
+        -1,
+        -1
+      ]
+    }
+  }
+}
