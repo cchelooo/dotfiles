@@ -62,6 +62,7 @@ step "Configuraciones"
 link common/git/.gitconfig "$HOME/.gitconfig"
 link common/zed "$HOME/.config/zed"                 # Zed (settings.json, keymap.json, themes/)
 link common/kitty "$HOME/.config/kitty"             # kitty (macOS y Linux)
+link common/nvim "$HOME/.config/nvim"               # Neovim
 link common/zsh/.zshrc "$HOME/.zshrc"               # zsh
 link common/starship/starship.toml "$HOME/.config/starship.toml"
 

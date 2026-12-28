@@ -16,6 +16,10 @@ brew "zsh-syntax-highlighting"  # resaltado de comandos
 brew "zoxide"                   # cd inteligente
 brew "fzf"                      # búsqueda difusa (Ctrl+R, Ctrl+T)
 
+# ── Neovim ──────────────────────────────────────────────────────────
+brew "neovim"
+brew "ripgrep"  # buscar texto en el proyecto (Espacio f g)
+
 # ── Rust ────────────────────────────────────────────────────────────
 brew "bacon"       # recompila y muestra errores al guardar
 brew "cargo-edit"  # cargo upgrade, cargo set-version
@@ -26,6 +30,7 @@ brew "acsandmann/tap/rift", trusted: true
 # ── Apps ────────────────────────────────────────────────────────────
 cask "zed"
 cask "kitty"
+cask "font-terminess-ttf-nerd-font"  # Terminus: kitty, nvim y Zed
 
 # En este Mac se instalaron a mano (.dmg). En un Mac nuevo se pueden descomentar;
 # aquí `brew bundle` fallaría porque las apps ya existen (salvo con: brew install --cask --adopt ...).
