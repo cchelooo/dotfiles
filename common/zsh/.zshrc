@@ -61,3 +61,4 @@ bindkey '^[[1;5C' forward-word         # Option+→
 
 # ── Resaltado de sintaxis (tiene que ir al final) ───────────────────
 load_plugin zsh-syntax-highlighting zsh-syntax-highlighting.zsh
+export PATH="$HOME/.local/bin:$PATH"
