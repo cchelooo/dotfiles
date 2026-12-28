@@ -221,7 +221,7 @@ binds {
 
     // Rift: abrir apps (o ir a ellas si ya están abiertas)
     Alt+W repeat=false hotkey-overlay-title="Helium"  { spawn-sh "~/.config/niri/focus-or-launch '^helium$' helium"; }
-    Alt+T repeat=false hotkey-overlay-title="kitty"   { spawn-sh "~/.config/niri/focus-or-launch '^kitty$' kitty"; }
+    Alt+T repeat=false hotkey-overlay-title="kitty"   { spawn "kitty"; } // siempre una ventana nueva
     Alt+E repeat=false hotkey-overlay-title="Dolphin" { spawn-sh "~/.config/niri/focus-or-launch 'dolphin$' dolphin"; }
 
     // Rift: salir de la sesión (pide confirmación)

@@ -1,15 +1,16 @@
 # Prompt de Starship: https://starship.rs/config/
 # Este archivo vive en ~/Developer/dotfiles/common/starship y ~/.config/starship.toml es un symlink hacia aquí.
 #
-# Minimalista: ícono de carpeta (Nerd Font, mismo estilo que el nombre), la carpeta actual y ›.
-#    dotfiles ›
+# Minimalista: ícono de carpeta (Nerd Font, mismo estilo que el nombre), la carpeta actual, la rama de Git y ›.
+#    dotfiles (main) ›
 # Dos espacios tras el ícono: kitty lo dibuja en 2 celdas (usa el primer espacio) y el segundo lo separa.
 # El › se pone rojo si el último comando falló; es el único color.
+# La rama solo aparece dentro de un repositorio de Git.
 
 "$schema" = "https://starship.rs/config-schema.json"
 
 add_newline = false
-format = "$directory$character"
+format = "$directory$git_branch$character"
 
 [directory]
 format = "[  $path]($style)[$read_only]($read_only_style) "
@@ -17,6 +18,10 @@ style = "bold"
 truncation_length = 1      # solo la carpeta actual
 truncate_to_repo = false
 read_only = ""
+
+[git_branch]
+format = '[\($branch\)]($style) '
+style = ""
 
 [character]
 success_symbol = "[›](bold)"
