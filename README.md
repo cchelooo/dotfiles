@@ -39,6 +39,7 @@ Configuración personal para macOS, Linux y Windows — empezando desde cero.
 | `common/zed/`          | `~/.config/zed`           | Todos       | Editor Zed (tema "Bone", Terminus, rust-analyzer de rustup)     |
 | `common/nvim/`         | `~/.config/nvim`          | Todos       | Neovim 0.12+ (tema "bone"; Rust, JS/TS, Python, C/C++)          |
 | `common/sonora/themes/` | se copia a `%APPDATA%\sonora\themes` | Windows | Tema "Bone" para Sonora; en `settings.toml`: `theme = "bone"` y `backdrops = false` (sin degradados) |
+| `common/noxmera/bone.json` | Ajustes > Appearance > Import theme | Windows | Tema "Bone" para Noxmera Launcher |
 | `common/kitty/`        | `~/.config/kitty`         | macOS/Linux | Terminal kitty (extras en `macos.conf` y `linux.conf`)          |
 | `common/zsh/.zshrc`    | `~/.zshrc`                | macOS/Linux | zsh: historial, autocompletado, plugins, zoxide, fzf            |
 | `common/starship/`     | `~/.config/starship.toml` | Todos       | Prompt Starship minimalista: ícono de carpeta, nombre y ›       |

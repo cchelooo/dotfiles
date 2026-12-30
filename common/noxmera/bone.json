@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "theme": {
+    "name": "Bone",
+    "palette": {
+      "background": "#F4F2E6",
+      "panel": "#DCDACB",
+      "elevated": "#E8E6D8",
+      "hover": "#D4D1C1",
+      "border": "#C4C1B0",
+      "text": "#151318",
+      "muted": "#55524A",
+      "disabled": "#77746A",
+      "focus": "#7A1F22",
+      "selection": "#C8C5B4",
+      "installed_result": "#DCDACB",
+      "queued_result_hover": "#E6CBBF",
+      "action": "#7A1F22",
+      "action_bg": "#F0DCD2",
+      "action_hover": "#E6CBBF",
+      "warning": "#6E470C",
+      "danger": "#A23A34"
+    }
+  }
+}
