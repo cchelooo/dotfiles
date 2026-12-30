@@ -1,0 +1,33 @@
+# Bone: old paper, ink and garnet. Same palette as zed/themes/bone.json.
+# Copy the "Bone" folder into %APPDATA%\rustyfiles\themes\ and pick it in
+# Settings > Appearance > Theme folder, with the light theme.
+
+# Flat colours: no Mica behind the window and no accent wash on the open tab.
+[appearance]
+backdrop = "solid"
+accent_active_tab = false
+
+[light]
+window_bg = "#DCDACB"
+titlebar_bg = "#DCDACB"
+sidebar_bg = "#DCDACB"
+content_bg = "#F4F2E6"
+address_bar_bg = "#F4F2E6"
+card_bg = "#DCDACB"
+bar_bg = "#DCDACB"
+tile_bg = "#E8E6D8"
+tile_hover = "#D4D1C1"
+border = "#C4C1B0"
+divider = "#C4C1B0"
+text = "#151318"
+text_secondary = "#55524A"
+text_tertiary = "#77746A"
+accent = "#7A1F22"
+accent_text = "#F4F2E6"
+hover = "#C4C1B066"
+menu_hover_bg = "#C4C1B0"
+pressed = "#C4C1B0CC"
+selection = "#C4C1B0B3"
+selection_border = "#7A1F22"
+tab_active = "#F4F2E6"
+danger = "#A23A34"
