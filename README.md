@@ -40,7 +40,7 @@ Configuración personal para macOS, Linux y Windows — empezando desde cero.
 | `common/nvim/`         | `~/.config/nvim`          | Todos       | Neovim 0.12+ (tema "bone"; Rust, JS/TS, Python, C/C++)          |
 | `common/sonora/themes/` | se copia a `%APPDATA%\sonora\themes` | Windows | Tema "Bone" para Sonora; en `settings.toml`: `theme = "bone"` y `backdrops = false` (sin degradados) |
 | `common/noxmera/bone.json` | Ajustes > Appearance > Import theme | Windows | Tema "Bone" para Noxmera Launcher |
-| `common/rustyfiles/themes/Bone/` | se copia a `%APPDATA%\rustyfiles\themes` | Windows | Tema "Bone" para rustyfiles (Settings > Appearance > Theme folder, con el tema claro) |
+| `common/rustyfiles/themes/Bone/` | se copia a `%APPDATA%\rustyfiles\themes` o `~/.config/rustyfiles/themes` | Windows/Linux | Tema "Bone" para rustyfiles, con el tema claro; en `settings.toml`: `theme_folder = "Bone"` y `windows_file_explorer_theme = true` (menos redondeos) |
 | `common/kitty/`        | `~/.config/kitty`         | macOS/Linux | Terminal kitty (extras en `macos.conf` y `linux.conf`)          |
 | `common/zsh/.zshrc`    | `~/.zshrc`                | macOS/Linux | zsh: historial, autocompletado, plugins, zoxide, fzf            |
 | `common/starship/`     | `~/.config/starship.toml` | Todos       | Prompt Starship minimalista: ícono de carpeta, nombre y ›       |

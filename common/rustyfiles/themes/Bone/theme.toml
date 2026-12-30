@@ -1,6 +1,8 @@
 # Bone: old paper, ink and garnet. Same palette as zed/themes/bone.json.
-# Copy the "Bone" folder into %APPDATA%\rustyfiles\themes\ and pick it in
-# Settings > Appearance > Theme folder, with the light theme.
+# Copy the "Bone" folder into %APPDATA%\rustyfiles\themes\ (Linux:
+# ~/.config/rustyfiles/themes/) and pick it in Settings > Appearance >
+# Theme folder, with the light theme. Fewer round corners: turn on the
+# Windows File Explorer look (windows_file_explorer_theme = true).
 
 # Flat look: the colours below are opaque, so Mica never shows through. Not "solid":
 # with the Windows File Explorer look it paints blue and white bars a theme cannot change.
