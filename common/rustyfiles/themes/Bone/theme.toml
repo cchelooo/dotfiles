@@ -2,9 +2,11 @@
 # Copy the "Bone" folder into %APPDATA%\rustyfiles\themes\ and pick it in
 # Settings > Appearance > Theme folder, with the light theme.
 
-# Flat colours: no Mica behind the window and no accent wash on the open tab.
+# Flat look: the colours below are opaque, so Mica never shows through. Not "solid":
+# with the Windows File Explorer look it paints blue and white bars a theme cannot change.
 [appearance]
-backdrop = "solid"
+backdrop = "mica"
+menu_material = "solid"
 accent_active_tab = false
 
 [light]
